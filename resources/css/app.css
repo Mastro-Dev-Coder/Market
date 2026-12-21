@@ -1,0 +1,263 @@
+@import url('https://fonts.bunny.net/css?family=bricolage-grotesque:500,600,700,800|figtree:400,500,600,700,800');
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
+
+@theme {
+    --font-sans: 'Figtree', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-display: 'Bricolage Grotesque', 'Figtree', ui-sans-serif, sans-serif;
+
+    --color-brand-50: #fff4ed;
+    --color-brand-100: #ffe3d4;
+    --color-brand-200: #ffc5a9;
+    --color-brand-300: #ff9e74;
+    --color-brand-400: #fb7742;
+    --color-brand-500: #f05a24;
+    --color-brand-600: #d94514;
+    --color-brand-700: #b4350f;
+    --color-brand-800: #8e2b10;
+    --color-brand-900: #722612;
+
+    --color-ink-50: #f4f6fa;
+    --color-ink-100: #e6eaf2;
+    --color-ink-200: #cbd3e3;
+    --color-ink-300: #a3afc9;
+    --color-ink-400: #7483a4;
+    --color-ink-500: #515f80;
+    --color-ink-600: #384464;
+    --color-ink-700: #27324f;
+    --color-ink-800: #1b2540;
+    --color-ink-900: #121b33;
+    --color-ink-950: #0b1224;
+
+    --color-mint-50: #eefbf3;
+    --color-mint-100: #d6f5e3;
+    --color-mint-200: #b0eaca;
+    --color-mint-300: #7dd9a9;
+    --color-mint-400: #49c086;
+    --color-mint-500: #24a46b;
+    --color-mint-600: #178455;
+    --color-mint-700: #136846;
+
+    --color-cream: #faf7f2;
+    --color-sun: #ffc94a;
+
+    --shadow-soft: 0 24px 60px -30px rgba(18, 27, 51, 0.35);
+    --shadow-card: 0 18px 40px -24px rgba(18, 27, 51, 0.3);
+    --shadow-pop: 0 12px 24px -12px rgba(240, 90, 36, 0.55);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-cream font-sans text-ink-900 antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        @apply font-display font-bold tracking-[-0.025em];
+    }
+
+    summary {
+        list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+        display: none;
+    }
+
+    ::selection {
+        background-color: #f05a24;
+        color: #fff;
+    }
+
+    :focus-visible {
+        outline: none;
+    }
+}
+
+@layer components {
+    .container-page {
+        @apply mx-auto w-full max-w-[1240px] px-4 sm:px-6 lg:px-8;
+    }
+
+    .btn-primary {
+        @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-3 text-sm font-semibold leading-none text-white shadow-pop transition duration-200 hover:-translate-y-0.5 hover:bg-brand-600 focus-visible:ring-4 focus-visible:ring-brand-500/30 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0;
+    }
+
+    .btn-dark {
+        @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-ink-950 px-5 py-3 text-sm font-semibold leading-none text-white transition duration-200 hover:-translate-y-0.5 hover:bg-ink-800 focus-visible:ring-4 focus-visible:ring-ink-900/25 disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .btn-outline {
+        @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-ink-200 bg-white px-5 py-3 text-sm font-semibold leading-none text-ink-800 transition duration-200 hover:border-ink-900 hover:bg-ink-50 focus-visible:ring-4 focus-visible:ring-ink-900/15;
+    }
+
+    .btn-white {
+        @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold leading-none text-ink-950 transition duration-200 hover:-translate-y-0.5 hover:bg-brand-50 focus-visible:ring-4 focus-visible:ring-white/40;
+    }
+
+    .btn-ghost {
+        @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold leading-none text-ink-700 transition duration-200 hover:bg-ink-100 hover:text-ink-950 focus-visible:ring-4 focus-visible:ring-ink-900/15;
+    }
+
+    .btn-danger {
+        @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-red-200 bg-white px-4 py-2.5 text-sm font-semibold leading-none text-red-600 transition duration-200 hover:border-red-600 hover:bg-red-600 hover:text-white focus-visible:ring-4 focus-visible:ring-red-500/20;
+    }
+
+    .btn-sm {
+        @apply gap-1.5 px-4 py-2 text-xs;
+    }
+
+    .btn-lg {
+        @apply px-6 py-3.5 text-base;
+    }
+
+    .icon-btn {
+        @apply relative inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-ink-600 transition duration-200 hover:bg-ink-100 hover:text-ink-950 focus-visible:ring-4 focus-visible:ring-ink-900/15;
+    }
+
+    .input {
+        @apply w-full rounded-2xl border border-ink-200 bg-white px-4 py-3 text-sm text-ink-900 shadow-[0_1px_0_rgba(18,27,51,0.02)] transition placeholder:text-ink-400 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/10;
+    }
+
+    .input-error {
+        @apply border-red-400 focus:border-red-500 focus:ring-red-500/10;
+    }
+
+    .label {
+        @apply mb-1.5 block text-sm font-semibold text-ink-800;
+    }
+
+    .hint {
+        @apply mt-1.5 text-xs leading-relaxed text-ink-400;
+    }
+
+    .error-text {
+        @apply mt-1.5 flex items-start gap-1 text-sm font-medium text-red-600;
+    }
+
+    .card {
+        @apply rounded-3xl border border-ink-100 bg-white;
+    }
+
+    .badge {
+        @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold leading-none;
+    }
+
+    .badge-brand {
+        @apply inline-flex items-center gap-1 rounded-full bg-brand-500 px-2.5 py-1 text-[11px] font-bold leading-none text-white;
+    }
+
+    .badge-ink {
+        @apply inline-flex items-center gap-1 rounded-full bg-ink-950 px-2.5 py-1 text-[11px] font-bold leading-none text-white;
+    }
+
+    .badge-soft {
+        @apply inline-flex items-center gap-1 rounded-full bg-ink-100 px-2.5 py-1 text-[11px] font-bold leading-none text-ink-700;
+    }
+
+    .badge-mint {
+        @apply inline-flex items-center gap-1 rounded-full bg-mint-100 px-2.5 py-1 text-[11px] font-bold leading-none text-mint-700;
+    }
+
+    .badge-amber {
+        @apply inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-bold leading-none text-amber-800;
+    }
+
+    .badge-red {
+        @apply inline-flex items-center gap-1 rounded-full bg-red-100 px-2.5 py-1 text-[11px] font-bold leading-none text-red-700;
+    }
+
+    .badge-sky {
+        @apply inline-flex items-center gap-1 rounded-full bg-sky-100 px-2.5 py-1 text-[11px] font-bold leading-none text-sky-800;
+    }
+
+    .link-brand {
+        @apply font-semibold text-brand-600 underline-offset-4 transition hover:text-brand-700 hover:underline;
+    }
+
+    .section-title {
+        @apply font-display text-3xl font-bold tracking-[-0.03em] text-ink-950 sm:text-4xl;
+    }
+
+    .nav-link {
+        @apply rounded-full px-3 py-2 text-sm font-medium text-ink-600 transition hover:bg-ink-100 hover:text-ink-950;
+    }
+
+    .chip {
+        @apply inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-sm font-medium text-white/90 backdrop-blur transition hover:border-white/40 hover:bg-white/20;
+    }
+
+    .filter-active {
+        @apply border-brand-500 bg-brand-50 text-brand-700;
+    }
+}
+
+@layer utilities {
+    .hero-pattern {
+        background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+        background-size: 22px 22px;
+    }
+
+    .chat-pattern {
+        background-color: #f6f3ee;
+        background-image: radial-gradient(#e5e0d7 1px, transparent 1px);
+        background-size: 18px 18px;
+    }
+
+    .cover-gradient {
+        background-image: linear-gradient(125deg, var(--cover, #1b2540) 0%, color-mix(in srgb, var(--cover, #1b2540) 72%, #f05a24) 100%);
+    }
+
+    .no-scrollbar {
+        scrollbar-width: none;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .text-shadow-hero {
+        text-shadow: 0 2px 24px rgba(11, 18, 36, 0.35);
+    }
+}
+
+dialog::backdrop {
+    background: rgba(11, 18, 36, 0.6);
+    backdrop-filter: blur(4px);
+}
+
+dialog[open] {
+    animation: dialog-in 0.2s ease-out;
+}
+
+@keyframes dialog-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
